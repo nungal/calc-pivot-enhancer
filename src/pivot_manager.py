@@ -59,7 +59,13 @@ def create_pivot_table(document, source_sheet):
 
         field.Orientation = data_orientation
         field.Function = sum_function
+    column_orientation = uno.Enum(
+        "com.sun.star.sheet.DataPilotFieldOrientation",
+        "COLUMN"
+    )
 
+    data_layout = descriptor.getDataLayoutField()
+    data_layout.Orientation = column_orientation
     descriptor.RowGrand = True
     descriptor.ColumnGrand = True
 
